@@ -26,7 +26,7 @@ CITY_COORDS = {
 
 
 def classify_risk(pm25: float, aqi: float, mode: str) -> str:
-    sensitive = any(k in mode.lower() for k in ["elder", "sensitive", "child", "asthma"])
+    sensitive = any(k in mode.lower() for k in ["Elder", "Sensitive", "Child", "Asthma"])
     if sensitive:
         if pm25 <= 30 and aqi <= 75:
             return "SAFE"

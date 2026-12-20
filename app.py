@@ -103,9 +103,10 @@ if curr and curr.get("pm2_5") is not None:
     live_time = format_time(curr.get("time", ""))
     freshness = "Live (Just Reported)"
 else:
-    live_pm25 = float(get_pm25_val(readings[0]))
-    live_aqi = float(get_aqi_val(readings[0]))
-    live_time = format_time(readings[0]["time"])
+    selected_r = next((r for r in readings if format_time(r["time"]) == time_slot or time_slot in str(r["time"])), readings[0])
+    live_pm25 = float(get_pm25_val(selected_r))
+    live_aqi = float(get_aqi_val(selected_r))
+    live_time = format_time(selected_r["time"])
     freshness = data.get("freshness", "Fallback / Older Reading")
 
 risk = classify_risk(live_pm25, live_aqi, mode)

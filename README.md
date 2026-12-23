@@ -22,7 +22,7 @@ During winter, fluctuating air pollution makes it difficult to decide *when* and
 
 ## 🏗️ System Architecture & Workflow Diagram
 
-mermaid
+```mermaid
 flowchart TD
     A[User Inputs: City, Time Slot & Sensitivity Mode] --> B[Streamlit Frontend - app.py]
     B --> C[AI Decision Engine - agent.py]
@@ -32,7 +32,8 @@ flowchart TD
     E --> G[classify_risk & Freshness Check]
     F --> G
     G --> H[Actionable Output: Dashboard, Decision, Compare & Charts]
-    C -->|Cloud Hosting & Storage| I[AWS Lambda: Clear-Air-Window & S3: clear-air-window-mamata-2026]
+    C -->|Cloud Hosting & Storage| I[AWS Lambda: Clear-Air-Window & S3: clear-air-window-mamata-2026] 
+```
 
 
 ---

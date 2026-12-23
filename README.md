@@ -1,17 +1,22 @@
-# 🌬️ Clear Air Window Decision
+# ❄️ Clear Air Window Decision
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
-![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-FF9900?logo=amazonaws&logoColor=white)
-![Amazon S3](https://img.shields.io/badge/Amazon-S3-569A31?logo=amazons3&logoColor=white)
-![Status](https://img.shields.io/badge/Hackathon-Submitted-success)
+*Making winter outdoor planning safer with AI & Cloud.*
 
-A smart winter outdoor and health decision agent that evaluates live *AQI, PM2.5, and PM10* readings to recommend the safest outdoor time windows, compare nearby locations, and provide personalized activity guidance.
+A smart winter outdoor and health decision agent that evaluates live AQI, PM2.5, and PM10 readings to recommend the safest outdoor time window, compare nearby ground stations, and provide personalized activity guidance.
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-FF9900?style=flat&logo=awslambda&logoColor=white)
+![Amazon S3](https://img.shields.io/badge/Amazon-S3-569A31?style=flat&logo=amazons3&logoColor=white)
+![Winter Hacks](https://img.shields.io/badge/Winter%20Hacks-2026-6f42c1?style=flat)
+
+[Overview](#problem-statement) · [Architecture](#-system-architecture--workflow-diagram) · [Features](#-dashboard-modules--features) · [Tech Stack](#-tech-stack--component-breakdown) · [Run Locally](#-how-to-run-locally)
 
 ---
 
-## 📌 Problem Statement
-During winter, fluctuating air pollution makes it difficult to decide *when* and *where* it is safe to go outdoors for exercise, sports, or daily walks—especially for sensitive groups like elders and people with respiratory concerns. *Clear Air Window Decision* turns raw air quality data into actionable, easy-to-read decisions.
+## 🎯 Problem Statement
+
+During winter, fluctuating air pollution makes it difficult to decide *when* and *where* it is safe to go outdoors for exercise, sports, or daily walks—especially for sensitive groups like elders, children, and people with respiratory concerns. *Clear Air Window Decision* turns raw air quality data into actionable, easy-to-read daily safety decisions.
 
 ---
 
@@ -19,15 +24,15 @@ During winter, fluctuating air pollution makes it difficult to decide *when* and
 
 mermaid
 flowchart TD
-    A[👤 User Inputs\nCity · Time Slot · Sensitivity Mode] --> B[🖥️ Streamlit Frontend\napp.py - 4 Tabs]
-    B --> C[⚙️ Decision Engine\nagent.py]
+    A[User Inputs: City, Time Slot & Sensitivity Mode] --> B[Streamlit Frontend - app.py]
+    B --> C[AI Decision Engine - agent.py]
     C --> D{Live API Available?}
-    D -- Yes --> E[🌐 Open-Meteo\nAir Quality API]
-    D -- No / Timeout --> F[📁 Local JSON\nFallback Data]
-    E --> G[🧠 classify_risk\n& Freshness Check]
+    D -->|Yes| E[Open-Meteo Air Quality API]
+    D -->|No / Timeout| F[Local JSON Fallback Data]
+    E --> G[classify_risk & Freshness Check]
     F --> G
-    G --> H[📊 Actionable Output\nDashboard · Decision · Compare · Chart]
-    C -. Cloud Hosting & Storage .-> I[☁️ AWS Lambda: Clear-Air-Window\nS3: clear-air-window-mamata-2026]
+    G --> H[Actionable Output: Dashboard, Decision, Compare & Charts]
+    C -->|Cloud Hosting & Storage| I[AWS Lambda: Clear-Air-Window & S3: clear-air-window-mamata-2026]
 
 
 ---
@@ -51,18 +56,17 @@ flowchart TD
 | *Frontend / UI* | Streamlit (app.py) | Interactive 4-tab web dashboard. |
 | *Decision Engine* | agent.py | Coordinate mapping (CITY_COORDS), ground data (CITY_GROUNDS), fallback handling, and classify_risk. |
 | *Data Source* | Open-Meteo Air Quality API | Real-time AQI, PM2.5, and PM10 readings (with local JSON fallback). |
-| *Cloud Compute* | AWS Lambda (Clear-Air-Window) | Serverless backend deployment. |
-| *Cloud Storage* | Amazon S3 (clear-air-window-mamata-2026) | Cloud storage for project assets and data. |
+| *Cloud* | AWS Lambda & Amazon S3 | Serverless backend (Clear-Air-Window) and cloud storage (clear-air-window-mamata-2026). |
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 text
 Clear-Air-Window/
-├── app.py        # 4-tab Streamlit web dashboard (242 lines)
-├── agent.py      # Open-Meteo API integration, fallback logic, CITY_COORDS, CITY_GROUNDS, classify_risk
-└── README.md     # Project documentation, architecture diagram, and setup guide
+├── app.py       # 4-tab Streamlit web dashboard
+├── agent.py     # Open-Meteo API integration, fallback logic, CITY_COORDS, CITY_GROUNDS & classify_risk
+└── README.md    # Project documentation, architecture diagram, and setup guide
 
 
 ---
@@ -71,18 +75,18 @@ Clear-Air-Window/
 
 bash
 # 1. Clone the repository
-git clone https://github.com/CodeWithMamata/Clear-Air-Window.git
+git clone [https://github.com/CodeWithMamata/Clear-Air-Window.git](https://github.com/CodeWithMamata/Clear-Air-Window.git)
 cd Clear-Air-Window
 
 # 2. Install dependencies
 pip install streamlit requests
 
 # 3. Run the Streamlit dashboard
-streamlit run app.py
+py -m streamlit run app.py
 
 
 ---
 
-## 👩‍💻 Author
-*Mamata Mourya* · [GitHub (@CodeWithMamata)](https://github.com/CodeWithMamata)  
-Built for *WeMakeDevs & AWS Winter Hacks (December 2026)*
+## 👤 Author
+
+*Mamata Mourya* : [GitHub (@CodeWithMamata)](https://github.com/CodeWithMamata)  
